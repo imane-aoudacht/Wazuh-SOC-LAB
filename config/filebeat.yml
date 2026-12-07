@@ -1,0 +1,10 @@
+# Wazuh server - /etc/filebeat/filebeat.yml (excerpt)
+# Ships archives to the indexer so the wazuh-archives* index pattern can be searched.
+# Apply with: systemctl restart filebeat
+
+filebeat.modules:
+  - module: wazuh
+    alerts:
+      enabled: true
+    archives:
+      enabled: true

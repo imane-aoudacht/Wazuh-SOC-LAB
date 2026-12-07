@@ -1,0 +1,22 @@
+<!--
+  Wazuh manager - /var/ossec/etc/ossec.conf (excerpts used in this lab)
+  Apply with: systemctl restart wazuh-manager
+-->
+
+<!-- 1. Archive every event, not only those that trigger an alert
+        (makes raw Windows Event IDs and Sysmon telemetry searchable in wazuh-archives*) -->
+<global>
+  <logall>yes</logall>
+  <logall_json>yes</logall_json>
+</global>
+
+<!-- 2. Active Response: block the source IP when rule 100101 (SSH brute force) fires.
+        location=local -> the block runs on the agent that raised the alert (imane-linux).
+        No <timeout> is set, so the block stays until removed manually (firewall-drop0).
+        Recommended improvement: add <timeout>180</timeout> and an allow-list. -->
+<active-response>
+  <disabled>no</disabled>
+  <command>firewall-drop</command>
+  <location>local</location>
+  <rules_id>100101</rules_id>
+</active-response>

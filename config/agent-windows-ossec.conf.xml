@@ -1,0 +1,16 @@
+<!--
+  Wazuh agent (Windows 10) - C:\Program Files (x86)\ossec-agent\ossec.conf (excerpts)
+  Apply with (admin PowerShell): NET STOP Wazuh; NET START Wazuh
+-->
+
+<!-- Collect Sysmon events (not collected by default) -->
+<localfile>
+  <location>Microsoft-Windows-Sysmon/Operational</location>
+  <log_format>eventchannel</log_format>
+</localfile>
+
+<!-- File integrity monitoring in real time -->
+<syscheck>
+  <directories realtime="yes">%PROGRAMDATA%\Microsoft\Windows\Start Menu\Programs\Startup</directories>
+  <directories realtime="yes">C:\CompanyData</directories>
+</syscheck>

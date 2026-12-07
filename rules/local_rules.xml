@@ -1,0 +1,35 @@
+<!--
+  Custom Wazuh rules - Wazuh SOC Lab (Imane Aoudacht)
+  Location on the manager: /var/ossec/etc/rules/local_rules.xml
+  (Dashboard: Server management > Rules > Custom rules)
+-->
+
+<!-- Rule 100100: Windows Guest account enabled (Event ID 4722)
+     Child of built-in rule 60109 (User account enabled or created).
+     Matches the account name in English or French Windows, case-insensitive. -->
+<group name="windows,windows-security,account-changed,">
+  <rule id="100100" level="12">
+    <if_sid>60109</if_sid>
+    <field name="win.system.eventID">^4722$</field>
+    <field name="win.eventdata.targetUserName" type="pcre2">(?i)^(invité|guest)$</field>
+    <description>Imane - Le compte Invité Windows a été activé sur $(win.system.computer)</description>
+    <mitre>
+      <id>T1078.001</id>
+    </mitre>
+  </rule>
+</group>
+
+<!-- Rule 100101: SSH brute force (correlation)
+     Fires when built-in rule 5760 (sshd: authentication failed)
+     matches 3 times from the same source IP within 120 seconds. -->
+<group name="local,syslog,sshd,authentication_failed,">
+  <rule id="100101" level="10" frequency="3" timeframe="120">
+    <if_matched_sid>5760</if_matched_sid>
+    <same_source_ip />
+    <description>Multiple SSH login failures observed from the same source IP</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,ssh_bruteforce,credential_access,</group>
+  </rule>
+</group>

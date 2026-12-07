@@ -1,0 +1,17 @@
+<!--
+  Wazuh agent (Ubuntu 24.04) - /var/ossec/etc/ossec.conf (excerpt)
+  Apply with: systemctl restart wazuh-agent
+-->
+
+<syscheck>
+  <disabled>no</disabled>
+  <!-- Default scan every 12 hours -->
+  <frequency>43200</frequency>
+  <!-- Sensitive folder watched in real time -->
+  <directories realtime="yes">/opt/company-data</directories>
+</syscheck>
+
+<!-- Sysmon for Linux was installed from the Microsoft package repository (sysmonforlinux)
+     and started with the MSTIC collect-all.xml configuration:
+       sudo sysmon -i collect-all.xml
+     Its events are written to syslog. -->
